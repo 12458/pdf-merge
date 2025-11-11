@@ -163,7 +163,9 @@ function App() {
 
         {/* Footer */}
         <div className="mt-16 text-center text-sm text-gray-500">
-          <p>Built with React, TypeScript, and pdf-merger-js</p>
+          <p>Powered by pdf-merger-js</p>
+          <p>Built with ❤️ by <a href="https://github.com/12458" target="_blank" rel="noopener noreferrer">Shang En</a></p>
+          <p><a href="https://github.com/12458/pdf-merge" target="_blank" rel="noopener noreferrer">Source Code</a></p>
         </div>
       </div>
     </div>
