@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import type { DraggableAttributes } from '@dnd-kit/core';
+import type { SyntheticListenerMap } from '@dnd-kit/core/dist/hooks/utilities';
 import * as pdfjsLib from 'pdfjs-dist';
 
 // Set up PDF.js worker
@@ -7,9 +9,8 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.j
 interface PDFItemProps {
   file: File;
   onRemove: () => void;
-  attributes?: any;
-  listeners?: any;
-  style?: React.CSSProperties;
+  attributes?: DraggableAttributes;
+  listeners?: SyntheticListenerMap;
 }
 
 export default function PDFItem({
@@ -17,7 +18,6 @@ export default function PDFItem({
   onRemove,
   attributes,
   listeners,
-  style,
 }: PDFItemProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [loading, setLoading] = useState(true);
@@ -70,10 +70,7 @@ export default function PDFItem({
   };
 
   return (
-    <div
-      style={style}
-      className="bg-white rounded-lg shadow-md p-4 flex items-center gap-4 hover:shadow-lg transition-shadow"
-    >
+    <div className="bg-white rounded-lg shadow-md p-4 flex items-center gap-4 hover:shadow-lg transition-shadow">
       {/* Drag Handle */}
       <div
         {...attributes}
